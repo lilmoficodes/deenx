@@ -1,13 +1,18 @@
-import { User } from "lucide-solid"
+import { Link } from '@tanstack/solid-router'
+import { UserRound } from 'lucide-solid'
 
 const Navbar = () => {
   return (
-    <nav>
-        <ul class="flex justify-end">
-            <li>
-                <User size={20}/>
-            </li>
-        </ul>
+    <nav class="border-b not-dark:border-neutral-400 dark:border-white/10 py-3 md:py-5 sticky top-0 backdrop-blur-sm">
+      <ul class="flex justify-end">
+        <li>
+          <Link to="/login">
+            <div class="border not-dark:border-black dark:border-white/10 border-white/50 dark:bg-neutral-800  rounded-full p-2">
+              <UserRound size={20} />
+            </div>
+          </Link>
+        </li>
+      </ul>
     </nav>
   )
 }

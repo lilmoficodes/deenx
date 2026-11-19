@@ -1,6 +1,5 @@
-
 @import 'tailwindcss';
-
+@import './fonts.css';
 * {
   box-sizing: border-box;
 }
@@ -11,20 +10,62 @@ body,
   min-height: 100%;
 }
 
-html,body {
+html,
+body {
   margin: 0;
-  padding-left: 0.5rem;
-  padding-right: 0.5rem;
-  font-family: "Satoshi";
-  @apply  dark:bg-black dark:text-white not-dark:bg-gray-100 not-dark:text-black;
+  font-family: 'Satoshi';
+  @apply dark:bg-black dark:text-white not-dark:bg-gray-100 not-dark:text-black;
   touch-action: pan-x pan-y;
 }
-
-
+button{
+  @apply cursor-pointer disabled:cursor-not-allowed;
+}
+@utility hover-highlight{
+  @apply p-2 rounded-full hover:dark:bg-white/10 transition-colors duration-200 hover:not-dark:bg-black/10;
+}
 @utility text-special {
-    @apply bg-clip-text text-transparent bg-transparent bg-linear-to-r from-violet-400 via-pink-700 to-purple-200;
-  }
+  @apply bg-clip-text text-transparent bg-transparent bg-linear-to-r from-violet-400 via-pink-700 to-purple-200;
+}
+@utility transition-colors-200 {
+  @apply transition-colors duration-200;
+}
+@utility login-signup-btn {
+  @apply dark:bg-white dark:text-black w-fit mx-auto rounded-full px-12 py-0.5  active:bg-gray-300 cursor-pointer text-base font-extrabold;
+}
 
-@utility login-signup-btn{
-  @apply dark:bg-white dark:text-black w-fit mx-auto rounded-full px-12 py-0.5  active:bg-gray-300 cursor-pointer text-base font-extrabold
+@utility icon-neutral-400 {
+  @apply text-neutral-300;
+}
+@utility text-cream {
+  @apply text-[#ffffe3];
+}
+@utility theme-utility {
+  @apply dark:bg-neutral-950 not-dark:bg-neutral-200 dark:text-white not-dark:text-black
+     not-dark:border-neutral-400 dark:border-white/10;
+}
+/* not dark use neutral-400 */
+.dark {
+  --iti-country-selector-bg: #000000;
+  --iti-border-color: rgb(255 255 255 / 10%);
+  --iti-hover-color: #222222;
+  --iti-icon-color: #ffffff;
+  --iti-dialcode-color: #a3a3a3;
+}
+#iti-0__country-selector {
+  @apply dark:bg-black dark:text-white border border-white/10;
+}
+#iti-0__country-listbox {
+  @apply scrollbar-none;
+}
+.iti__search-input-wrapper {
+  @apply border border-none;
+}
+#iti-0__search-input {
+  @apply rounded-full border border-white/20 outline-none;
+}
+#iti-0__country-listbox > li {
+  @apply border-b border-white/20;
+}
+.iti__selected-dial-code {
+  @apply text-xl font-black;
 }

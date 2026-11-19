@@ -6,5 +6,5 @@ export const Route = createFileRoute('/signup')({
 })
 
 function RouteComponent() {
-  return <SignupBeforeAuth/>
+  return <SignupBeforeAuth />
 }

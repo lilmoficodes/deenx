@@ -1,92 +1,177 @@
-
-import { Link } from "@tanstack/solid-router";
-import { BsDiscord, BsGoogle } from "solid-icons/bs";
-import { SiKick } from "solid-icons/si";
+import { Link } from '@tanstack/solid-router'
+import { createSignal, Show } from 'solid-js'
+import { Eye, EyeClosed } from 'lucide-solid'
 
 export default function LoginBeforeAuth() {
-    return (
-        <main class="relative isolate min-h-screen overflow-hidden  px-2 py-10">
-            {/* Ambient neon lighting behind the form */}
-            <div
-                aria-hidden="true"
-                class="pointer-events-none absolute 
-                left-1/2 top-64 -z-10 h-72 w-72 -translate-x-1/2
-                 rounded-full bg-linear-to-r from-white md:from-black via-violet-600 to-fuchsia-500 blur-3xl md:blur-[5rem]"
-            />
+  const [email, setEmail] = createSignal('')
+  const [password, setPassword] = createSignal('')
+  const [showPassword, setShowPassword] = createSignal(false)
+  const [loading, setLoading] = createSignal(false)
+  const [error, setError] = createSignal('')
 
-            <div class="mx-auto w-full max-w-2xl">
-                <form
-                    class="mt-24 flex flex-col md:gap-y-3 overflow-visible rounded-3xl px-6 py-8 max-w-full min-w-full
-                    md:shadow-[-15px_0_8rem_1.5rem_rgba(139,92,246,0.55),15px_0_6rem_1rem_rgba(236,72,153,0.40),0_20px_6rem_-15px_rgba(168,85,247,0.45)]
-                     shadow-[-15px_0_5rem_-20px_rgba(139,92,246,0.55),15px_0_3rem_-20px_rgba(236,72,153,0.40),0_20px_6rem_-15px_rgba(168,85,247,0.45)]
-                    sm:px-8"
-                >
-                    <div class="mb-4 text-center">
-                        <h2 class="text-2xl font-semibold tracking-tight  sm:text-3xl">
-                            Welcome bitch
-                        </h2>
+  const login = async (event: SubmitEvent) => {
+    event.preventDefault()
+    setError('')
 
-                        <p class="mt-2 text-sm">
-                             Login to continue with DeenX
-                        </p>
-                    </div>
+    if (!email().trim() || !password()) {
+      setError('Enter your email and password.')
+      return
+    }
 
-                    <label
-                        for="email"
-                        class="text-sm font-medium"
-                    >
-                        Email address
-                    </label>
+    setLoading(true)
 
-                    <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        autocomplete="email"
-                        placeholder="example@example.com"
-                        required
-                        class="w-full rounded-lg border border-white/10 bg-black/30 px-3 py-3 text-base text-white outline-none  transition focus:border-violet-400/70 focus:ring-2 focus:ring-violet-500/20"
-                    />
+    try {
+      // 1. Verify email and password with your server.
+      // 2. Request WebAuthn authentication options.
+      // 3. Call navigator.credentials.get().
+      // 4. Send the assertion to your server.
+      // 5. Verify the passkey and establish the session.
 
-                    <label
-                        for="password"
-                        class="mt-2 text-sm font-medium "
-                    >
-                        Password
-                    </label>
+      console.log({
+        email: email().trim(),
+        password: password(),
+      })
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Login failed.')
+    } finally {
+      setLoading(false)
+    }
+  }
 
-                    <input
-                        id="password"
-                        name="password"
-                        type="password"
-                        autocomplete="current-password"
-                        placeholder="**********************"
-                        required
-                        class="w-full rounded-lg border border-white/10 bg-black/30 px-3 py-3 text-base text-white outline-none  transition focus:border-fuchsia-400/70 focus:ring-2 focus:ring-fuchsia-500/20"
-                    />
+  return (
+    <main class="min-h-screen flex items-center justify-center bg-[#fafafa] px-5 py-12 text-black dark:bg-[#080808] dark:text-white">
+      <div class="w-full max-w-105">
+        {/* Brand */}
+        <div class="mb-12 text-center">
+          <h1 class="text-4xl font-bold">
+            DeenX<span class="text-neutral-400">.</span>
+          </h1>
 
-                    <button
-                        type="submit"
-                        class="login-signup-btn mt-4"
-                    >
-                        Login
-                    </button>
-                    <div class="flex justify-center gap-x-5 mt-2 items-center">
-                        <BsGoogle />
-                        <SiKick />
-                        <BsDiscord />
-                    </div>
-                    <p class="mt-4 text-center text-sm ">
-                        Don't have an account?{" "}
-                        <Link
-                            to="/signup"
-                            class="font-medium  underline decoration-white/30 underline-offset-4 transition hover:decoration-fuchsia-300"
-                        >
-                            Sign up
-                        </Link>
-                    </p>
-                </form>
+          <p class="mt-2 text-[10px] font-medium uppercase tracking-[0.3em] text-neutral-400">
+            The Digital Islamic Hub
+          </p>
+        </div>
+
+        <div class="space-y-7">
+          {/* Heading */}
+          <div class="space-y-2">
+            <h2 class="text-3xl font-semibold tracking-[-0.045em]">
+              Welcome back.
+            </h2>
+
+            <p class="text-sm leading-relaxed text-neutral-400">
+              Sign in to continue your journey with DeenX.
+            </p>
+          </div>
+
+          {/* Login Form */}
+          <form class="space-y-7" onSubmit={login}>
+            {/* Email */}
+            <div class="space-y-2.5">
+              <label
+                for="email"
+                class="block text-xl font-semibold text-neutral-600 dark:text-neutral-300"
+              >
+                Email Address
+              </label>
+
+              <input
+                type="email"
+                name="email"
+                id="email"
+                autocomplete="email"
+                required
+                value={email()}
+                onInput={(event) => setEmail(event.currentTarget.value)}
+                placeholder="deenx@example.com"
+                class="w-full border-b-2 dark:border-white/20 not-dark:border-black bg-transparent py-3 text-xl font-medium outline-none not-dark:placeholder:text-neutral-700 dark:placeholder:text-neutral-400 focus:border-white"
+              />
             </div>
-        </main>
-    );
+
+            {/* Password */}
+            <div class="space-y-2.5">
+              <label
+                for="password"
+                class="block text-xl font-semibold text-neutral-600 dark:text-neutral-300"
+              >
+                Password
+              </label>
+
+              <div class="flex items-center">
+                <input
+                  id="password"
+                  name="password"
+                  type={showPassword() ? 'text' : 'password'}
+                  autocomplete="current-password"
+                  required
+                  value={password()}
+                  onInput={(event) => setPassword(event.currentTarget.value)}
+                  placeholder="Enter your password"
+                  class="w-full border-b-2 dark:border-white/20 not-dark:border-black bg-transparent py-3 text-xl font-medium outline-none not-dark:placeholder:text-neutral-700 dark:placeholder:text-neutral-400 focus:border-white"
+                />
+
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword())}
+                  aria-label={
+                    showPassword() ? 'Hide password' : 'Show password'
+                  }
+                  class="px-2  not-dark:text-neutral-700 dark:text-neutral-500 hover-highlight"
+                >
+                  {showPassword() ? <Eye /> : <EyeClosed />}
+                </button>
+              </div>
+            </div>
+
+            {/* Forgot Password */}
+            <div class='w-full flex justify-end'>
+            <Link
+              to="/reset"
+              class="text-sm text-neutral-500 underline underline-offset-4"
+            >
+              Forgot password?
+            </Link>
+            </div>
+
+            {/* Submit */}
+            <button
+              type="submit"
+              disabled={loading() || !email().trim() || !password()}
+              class="flex w-full items-center justify-center not-disabled:cursor-pointer disabled:cursor-not-allowed bg-black px-5 py-4 font-semibold text-white transition hover:bg-neutral-800 disabled:opacity-50 dark:bg-white dark:text-black"
+            >
+              {loading() ? 'Authenticating...' : 'Continue with passkey →'}
+            </button>
+
+            <p class="text-center text-xs text-neutral-500">
+              Your password and registered passkey are both required.
+            </p>
+          </form>
+
+          {/* Error */}
+          <Show when={error()}>
+            <p role="alert" class="text-sm text-red-500">
+              {error()}
+            </p>
+          </Show>
+
+          {/* Signup */}
+          <div class="border-t border-neutral-200 pt-7 text-center dark:border-neutral-800">
+            <p class="text-neutral-500">
+              New to DeenX?{' '}
+              <Link
+                to="/signup"
+                class="font-semibold text-black underline underline-offset-4 dark:text-white"
+              >
+                Create an account
+              </Link>
+            </p>
+          </div>
+        </div>
+
+        <p class="mt-12 text-center text-[10px] uppercase tracking-[0.25em] text-neutral-400">
+          Soul over scroll.
+        </p>
+      </div>
+    </main>
+  )
 }
