@@ -1,10 +1,6 @@
 import { createFileRoute } from '@tanstack/solid-router'
 import SignupBeforeAuth from '../../components/beforeAuth/signup'
-
 export const Route = createFileRoute('/signup')({
-  component: RouteComponent,
+  component: () => SignupBeforeAuth,
 })
 
-function RouteComponent() {
-  return <SignupBeforeAuth />
-}
