@@ -1,5 +1,5 @@
 import { Bookmark, Ellipsis, Heart, MessageCircle, Repeat2 } from "lucide-solid"
-import ShareIcon from "../share.icon"
+import ShareIcon from "../../../icons/share.icon"
 const FeedsCard = () => {
     return (
         <div class="border theme-utility rounded-3xl md:max-w-2xl md:mx-auto py-4 my-5">

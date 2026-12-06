@@ -1,0 +1,67 @@
+import { Link } from "@tanstack/solid-router";
+import { __deenPageOptions } from "../../utils/deenx.page.options";
+import { ArrowUpRight, Search } from "lucide-solid";
+import { createMemo, createSignal } from "solid-js";
+
+const DeenPage = () => {
+    const [search, setSearch] = createSignal<string>("");
+    const [query, setQuery] = createSignal("");
+    const filteredSearch = createMemo(() => {
+        const value = query().trim().toLowerCase();
+        if (!value) return __deenPageOptions;
+        return __deenPageOptions.filter((option) => `${option.name} ${option.description}`.toLowerCase().trim().includes(value));
+    });
+    const handleSearch = () => {
+        setQuery(search());
+    }
+    return (
+        <main>
+            <div class="flex justify-center mt-4">
+                <header class="max-w-3xl space-y-6">
+                    <h1 class="text-4xl font-bold tracking-tight md:text-6xl">
+                        Welcome to the Library.
+                    </h1>
+                    <p class="text-lg leading-relaxed opacity-70 md:text-xl font-neue">
+                        Dive into an ocean of Islamic knowledge, from the Quran and
+                        authentic Hadith to Salah, Tafsir and Islamic history.
+                        Question, discover and challenge misconceptions — sometimes
+                        so deeply, we might even shake the foundations of atheism.
+                    </p>
+                    <p class="text-sm font-semibold tracking-wide">
+                        Explore. Question. Understand. Grow.
+                    </p>
+                </header>
+            </div>
+            <div class="flex items-center mt-10 relative">
+                <input value={search()} onInput={(e) => setSearch(e.target.value as string)} onKeyDown={(e) => e.key === "Enter" && handleSearch()} placeholder="Exlpore the library, search what you need" type="text" name="search-library" id="search-library" class="border-b dark:border-white/20 w-full outline-none placeholder:dark:text-neutral-400 placeholder:not-dark:text-black" />
+                <Search class="hover-highlight cursor-pointer absolute right-0 -top-1/2" size={40} onClick={handleSearch} />
+            </div>
+            {
+                filteredSearch().length === 0 && <div class="text-xl font-bold text-center mt-6">No results for "{search()}"</div>
+            }
+            <section class="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5 overflow-y-auto max-h-96 py-2">
+                {filteredSearch().map((option) => (
+                    <Link
+                        to={option.to}
+                        class="group min-h-40 flex  flex-col justify-between rounded-2xl 
+                        border dark:border-neutral-900 not-dark:border-gray-400/50 
+                         p-5 transition-colors hover:bg-neutral-100 
+                         active:bg-neutral-100
+                         dark:hover:bg-neutral-900">
+                        <div class="flex items-start justify-between gap-3">
+                            <h2 class="text-xl font-semibold tracking-tight">
+                                {option.name}
+                            </h2>
+                            <ArrowUpRight class="group-hover:size-7 group-active:size-7 group-transition-transform duration-200 group-hover:opacity-60" />
+                        </div>
+                        <p class="mt-6 text-lg leading-relaxed dark:text-neutral-400 not-dark:text-black">
+                            {option.description}
+                        </p>
+                    </Link>
+                ))}
+            </section>
+        </main>
+    );
+};
+
+export default DeenPage;

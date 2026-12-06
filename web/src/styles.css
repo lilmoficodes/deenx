@@ -21,7 +21,7 @@ button{
   @apply cursor-pointer disabled:cursor-not-allowed;
 }
 @utility hover-highlight{
-  @apply p-2 rounded-full hover:dark:bg-white/10 transition-colors duration-200 hover:not-dark:bg-black/10;
+  @apply p-2 rounded-full active:dark:bg-white/10 active:not-dark:bg-black/10 hover:dark:bg-white/10 transition-colors duration-200 hover:not-dark:bg-black/10;
 }
 @utility text-special {
   @apply bg-clip-text text-transparent bg-transparent bg-linear-to-r from-violet-400 via-pink-700 to-purple-200;

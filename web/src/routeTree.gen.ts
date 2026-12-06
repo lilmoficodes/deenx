@@ -10,13 +10,23 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DeenRouteRouteImport } from './routes/deen/route'
 import { Route as LoginRouteRouteImport } from './routes/login/route'
 import { Route as ResetRouteRouteImport } from './routes/reset/route'
 import { Route as SignupRouteRouteImport } from './routes/signup/route'
+import { Route as DeenIndexRouteImport } from './routes/deen/index'
+import { Route as DeenQuranRouteImport } from './routes/deen/quran'
+import { Route as DeenQuranSurahsRouteImport } from './routes/deen/quran/surahs'
+import { Route as DeenQuranSurahsSurahNameRouteImport } from './routes/deen/quran/surahs/$surahName'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DeenRouteRoute = DeenRouteRouteImport.update({
+  id: '/deen',
+  path: '/deen',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRouteRoute = LoginRouteRouteImport.update({
@@ -34,36 +44,99 @@ const SignupRouteRoute = SignupRouteRouteImport.update({
   path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DeenIndexRoute = DeenIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DeenRouteRoute,
+} as any)
+const DeenQuranRoute = DeenQuranRouteImport.update({
+  id: '/quran',
+  path: '/quran',
+  getParentRoute: () => DeenRouteRoute,
+} as any)
+const DeenQuranSurahsRoute = DeenQuranSurahsRouteImport.update({
+  id: '/surahs',
+  path: '/surahs',
+  getParentRoute: () => DeenQuranRoute,
+} as any)
+const DeenQuranSurahsSurahNameRoute =
+  DeenQuranSurahsSurahNameRouteImport.update({
+    id: '/$surahName',
+    path: '/$surahName',
+    getParentRoute: () => DeenQuranSurahsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/deen': typeof DeenRouteRouteWithChildren
   '/login': typeof LoginRouteRoute
   '/reset': typeof ResetRouteRoute
   '/signup': typeof SignupRouteRoute
+  '/deen/quran': typeof DeenQuranRouteWithChildren
+  '/deen/': typeof DeenIndexRoute
+  '/deen/quran/surahs': typeof DeenQuranSurahsRouteWithChildren
+  '/deen/quran/surahs/$surahName': typeof DeenQuranSurahsSurahNameRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRouteRoute
   '/reset': typeof ResetRouteRoute
   '/signup': typeof SignupRouteRoute
+  '/deen/quran': typeof DeenQuranRouteWithChildren
+  '/deen': typeof DeenIndexRoute
+  '/deen/quran/surahs': typeof DeenQuranSurahsRouteWithChildren
+  '/deen/quran/surahs/$surahName': typeof DeenQuranSurahsSurahNameRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/deen': typeof DeenRouteRouteWithChildren
   '/login': typeof LoginRouteRoute
   '/reset': typeof ResetRouteRoute
   '/signup': typeof SignupRouteRoute
+  '/deen/quran': typeof DeenQuranRouteWithChildren
+  '/deen/': typeof DeenIndexRoute
+  '/deen/quran/surahs': typeof DeenQuranSurahsRouteWithChildren
+  '/deen/quran/surahs/$surahName': typeof DeenQuranSurahsSurahNameRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login' | '/reset' | '/signup'
+  fullPaths:
+    | '/'
+    | '/deen'
+    | '/login'
+    | '/reset'
+    | '/signup'
+    | '/deen/quran'
+    | '/deen/'
+    | '/deen/quran/surahs'
+    | '/deen/quran/surahs/$surahName'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/login' | '/reset' | '/signup'
-  id: '__root__' | '/' | '/login' | '/reset' | '/signup'
+  to:
+    | '/'
+    | '/login'
+    | '/reset'
+    | '/signup'
+    | '/deen/quran'
+    | '/deen'
+    | '/deen/quran/surahs'
+    | '/deen/quran/surahs/$surahName'
+  id:
+    | '__root__'
+    | '/'
+    | '/deen'
+    | '/login'
+    | '/reset'
+    | '/signup'
+    | '/deen/quran'
+    | '/deen/'
+    | '/deen/quran/surahs'
+    | '/deen/quran/surahs/$surahName'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DeenRouteRoute: typeof DeenRouteRouteWithChildren
   LoginRouteRoute: typeof LoginRouteRoute
   ResetRouteRoute: typeof ResetRouteRoute
   SignupRouteRoute: typeof SignupRouteRoute
@@ -76,6 +149,13 @@ declare module '@tanstack/solid-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/deen': {
+      id: '/deen'
+      path: '/deen'
+      fullPath: '/deen'
+      preLoaderRoute: typeof DeenRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -99,11 +179,78 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof SignupRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/deen/': {
+      id: '/deen/'
+      path: '/'
+      fullPath: '/deen/'
+      preLoaderRoute: typeof DeenIndexRouteImport
+      parentRoute: typeof DeenRouteRoute
+    }
+    '/deen/quran': {
+      id: '/deen/quran'
+      path: '/quran'
+      fullPath: '/deen/quran'
+      preLoaderRoute: typeof DeenQuranRouteImport
+      parentRoute: typeof DeenRouteRoute
+    }
+    '/deen/quran/surahs': {
+      id: '/deen/quran/surahs'
+      path: '/surahs'
+      fullPath: '/deen/quran/surahs'
+      preLoaderRoute: typeof DeenQuranSurahsRouteImport
+      parentRoute: typeof DeenQuranRoute
+    }
+    '/deen/quran/surahs/$surahName': {
+      id: '/deen/quran/surahs/$surahName'
+      path: '/$surahName'
+      fullPath: '/deen/quran/surahs/$surahName'
+      preLoaderRoute: typeof DeenQuranSurahsSurahNameRouteImport
+      parentRoute: typeof DeenQuranSurahsRoute
+    }
   }
 }
 
+interface DeenQuranSurahsRouteChildren {
+  DeenQuranSurahsSurahNameRoute: typeof DeenQuranSurahsSurahNameRoute
+}
+
+const DeenQuranSurahsRouteChildren: DeenQuranSurahsRouteChildren = {
+  DeenQuranSurahsSurahNameRoute: DeenQuranSurahsSurahNameRoute,
+}
+
+const DeenQuranSurahsRouteWithChildren = DeenQuranSurahsRoute._addFileChildren(
+  DeenQuranSurahsRouteChildren,
+)
+
+interface DeenQuranRouteChildren {
+  DeenQuranSurahsRoute: typeof DeenQuranSurahsRouteWithChildren
+}
+
+const DeenQuranRouteChildren: DeenQuranRouteChildren = {
+  DeenQuranSurahsRoute: DeenQuranSurahsRouteWithChildren,
+}
+
+const DeenQuranRouteWithChildren = DeenQuranRoute._addFileChildren(
+  DeenQuranRouteChildren,
+)
+
+interface DeenRouteRouteChildren {
+  DeenQuranRoute: typeof DeenQuranRouteWithChildren
+  DeenIndexRoute: typeof DeenIndexRoute
+}
+
+const DeenRouteRouteChildren: DeenRouteRouteChildren = {
+  DeenQuranRoute: DeenQuranRouteWithChildren,
+  DeenIndexRoute: DeenIndexRoute,
+}
+
+const DeenRouteRouteWithChildren = DeenRouteRoute._addFileChildren(
+  DeenRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DeenRouteRoute: DeenRouteRouteWithChildren,
   LoginRouteRoute: LoginRouteRoute,
   ResetRouteRoute: ResetRouteRoute,
   SignupRouteRoute: SignupRouteRoute,
