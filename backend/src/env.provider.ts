@@ -7,3 +7,4 @@ export const MONGODB_URI=process.env.MONGODB_URI as string;
 export const MONGODB_DATABASE=process.env.MONGODB_DATABASE as string;
 export const CLIENT_URL=process.env.CLIENT_URL as string;
 export const DEENX_COOKIE=process.env.DEENX_COOKIE as string;
+export const ARGON2SECRET = process.env.ARGON2SECRET as string;

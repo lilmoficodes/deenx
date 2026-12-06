@@ -1,10 +1,5 @@
 import mongoose from "mongoose";
-type User = {
-    fullName : string,
-    username : string,
-    password : string,
-    email : string,
-}
+import type { User } from "../../types/User";
 const userSchema = new mongoose.Schema<User>({
     email : {
         type : String,
@@ -13,15 +8,23 @@ const userSchema = new mongoose.Schema<User>({
         lowercase : true,
         trim: true,
     },
-
     password : {
         type : String,
         required : true,
         select : false
     },
+    username : {
+        type : String,
+        required : true,
+        trim : true,
+        lowercase : true,
+        unique : true,
+        index : true,
+    },
     fullName : {
         type : String,
         required : true,
+        minLength : 2
     }
 },
 {timestamps : true}
