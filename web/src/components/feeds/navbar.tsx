@@ -3,7 +3,7 @@ import { UserRound } from 'lucide-solid'
 
 const Navbar = () => {
   return (
-    <nav class="border-b not-dark:border-neutral-400 dark:border-white/10 py-3 md:py-5 sticky top-0 backdrop-blur-sm">
+    <nav class="border-b not-dark:border-neutral-200 dark:border-white/10 py-3 md:py-5 sticky top-0 backdrop-blur-sm">
       <ul class="flex justify-end">
         <li>
           <Link to="/login">
