@@ -1,9 +1,13 @@
 
 import { Fingerprint, ArrowLeft, ShieldCheck, KeyRound } from 'lucide-solid'
+import type { SignupValues } from '../../../utils/zod.signup.schema'
 
 type PasskeyUIProps = {
   onBack?: () => void
   onCreatePasskey?: () => void
+  onFinalSignup?: () => void
+  passkeyCreated?: boolean
+  signupData: SignupValues | null,
   loading?: boolean
 }
 
@@ -74,18 +78,29 @@ export default function PasskeyUI(props: PasskeyUIProps) {
           </div>
         </div>
       </div>
-
       {/* Action */}
       <div class="space-y-4">
-        <button
-          type="button"
-          disabled={props.loading}
-          onClick={props.onCreatePasskey}
-          class="flex w-full items-center justify-center gap-2 bg-black px-5 py-4 font-semibold text-white transition hover:bg-neutral-800 disabled:opacity-50 dark:bg-white dark:text-black"
-        >
-          {props.loading ? 'Setting up passkey...' : 'Create a passkey'}
-          {!props.loading && <Fingerprint size={19} />}
-        </button>
+        {props.passkeyCreated ? (
+          <button
+            type="button"
+            disabled={props.loading}
+            onClick={props.onFinalSignup}
+            class="flex w-full items-center justify-center gap-2 bg-black px-5 py-4 font-semibold text-white transition hover:bg-neutral-800 disabled:opacity-50 dark:bg-white dark:text-black"
+          >
+            {props.loading ? "Creating your account..." : "Complete signup"}
+            {!props.loading && <ShieldCheck size={19} />}
+          </button>
+        ) : (
+          <button
+            type="button"
+            disabled={props.loading}
+            onClick={props.onCreatePasskey}
+            class="flex w-full items-center justify-center gap-2 bg-black px-5 py-4 font-semibold text-white transition hover:bg-neutral-800 disabled:opacity-50 dark:bg-white dark:text-black"
+          >
+            {props.loading ? "Setting up passkey..." : "Create a passkey"}
+            {!props.loading && <Fingerprint size={19} />}
+          </button>
+        )}
 
         <p class="text-center text-xs leading-relaxed text-neutral-500">
           Your biometric information never leaves your device.

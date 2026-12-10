@@ -5,12 +5,19 @@ import { createForm } from "solid-hook-form";
 import { signupSchema, type SignupValues } from '../../../utils/zod.signup.schema';
 import { zodResolver } from "@hookform/resolvers/zod";
 import PasskeyUI from './passkey.ui';
-import { BACKEND_URL } from '../../../env.provider';
+import { startRegistration } from '@simplewebauthn/browser';
+import { createPasskeyRegistrationOptions } from '../../server/passkey-registration.fn';
+import { getDeviceFingerprint } from '../../../utils/device.finger.print';
 export default function SignupPage() {
   const [showPassword, setShowPassword] = createSignal(false);
   const [loading, setLoading] = createSignal<boolean>(false);
   const [error, setError] = createSignal('');
   const [step, setStep] = createSignal<'details' | 'passkey'>('details');
+  const [signupData, setSignupData] = createSignal<SignupValues | null>(null);
+  const [passkeyRegistration, setPasskeyRegistration] = createSignal<{
+    attemptId: string;
+    credential: Awaited<ReturnType<typeof startRegistration>>;
+  } | null>(null);
   const { register, handleSubmit, errors } = createForm<SignupValues>({
     defaultValues: {
       email: "",
@@ -21,27 +28,11 @@ export default function SignupPage() {
     resolver: zodResolver(signupSchema),
   });
   const SignupAccount = async (signupValues: SignupValues) => {
-    console.log([
-      signupValues.fullName,
-      signupValues.email,
-      signupValues.username,
-      signupValues.password,
-    ]);
-    const response = await fetch(`${BACKEND_URL}/api/auth/draft`, {
-      body : JSON.stringify({
-       email : signupValues.email,
-       fullName : signupValues.fullName,
-       password : signupValues.password,
-       username : signupValues.username,
-      }),
-      method : "POST",
-      headers  : {
-        "Content-Type" : "application/json"
-      }
-    });
     try {
-
       setLoading(true);
+      setError("");
+      //
+      setSignupData({ ...signupValues });
       setStep("passkey");
     } catch (error) {
       setError(error instanceof Error ? error.message : "Signup failed");
@@ -50,6 +41,83 @@ export default function SignupPage() {
       setLoading(false);
     }
   }
+  const handleCreatePasskey = async () => {
+    const data = signupData();
+    if (!data) return;
+
+    try {
+      setLoading(true);
+      setError("");
+      const result = await createPasskeyRegistrationOptions({
+        data : {
+          fullName : data.fullName,
+          username : data.username,
+        }
+      });
+      const credential = await startRegistration({
+        optionsJSON: result.options,
+      });
+      console.log("Passkey created:", credential);
+      console.log("Attempt ID:", result.attemptId);
+      setPasskeyRegistration({
+        attemptId: result.attemptId,
+        credential,
+      });
+
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Passkey creation failed");
+    } finally {
+      setLoading(false);
+    }
+  };
+  const handleFinalSignup = async () => {
+  const data = signupData();
+  const registration = passkeyRegistration();
+
+  if (!data || !registration) {
+    setError("Complete passkey registration first.");
+    return;
+  }
+
+  try {
+    setLoading(true);
+    setError("");
+
+    const deviceInfo = await getDeviceFingerprint();
+
+    const response = await fetch(
+      `${import.meta.env.VITE_BACKEND_URL}/api/auth/signup`,
+      {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+          "x-device-fingerprint": deviceInfo.fingerprint,
+        },
+        body: JSON.stringify({
+          fullName: data.fullName,
+          username: data.username,
+          email: data.email,
+          password: data.password,
+          attemptId: registration.attemptId,
+          credential: registration.credential,
+        }),
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(result.message || "Signup failed");
+    }
+
+    console.log("Signup successful:", result);
+  } catch (error) {
+    setError(error instanceof Error ? error.message : "Signup failed");
+  } finally {
+    setLoading(false);
+  }
+};
   const SignupForm = () => {
     return (
       <>
@@ -201,7 +269,14 @@ export default function SignupPage() {
 
           <Show when={step() === 'details'}
             fallback={
-              <PasskeyUI onBack={() => setStep('details')} />
+              <PasskeyUI
+               onBack={() => setStep('details')}
+                signupData={signupData()}
+                 onCreatePasskey={handleCreatePasskey}
+                  loading={loading()} 
+                  onFinalSignup={handleFinalSignup}
+                  passkeyCreated={!!passkeyRegistration()}
+                  />
             }>
             {/* Login Form */}
             <SignupForm />

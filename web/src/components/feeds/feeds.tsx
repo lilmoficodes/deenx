@@ -1,11 +1,3 @@
-import {
-  Bookmark,
-  Ellipsis,
-  Heart,
-  MessageCircle,
-  Repeat2,
-  Send,
-} from 'lucide-solid'
 import Navbar from './navbar'
 import FeedsCard from './feeds.card'
 
@@ -13,8 +5,8 @@ const Feeds = () => {
   return (
     <>
       <Navbar />
-      <section class="min-h-screen overflow-y-auto">
-        <div>
+      <section>
+        <div class='min-h-screen overflow-y-auto px-2 md:px-0'>
           {/* post ui */}
           {
             Array.from({length : 10}, ()=>(
