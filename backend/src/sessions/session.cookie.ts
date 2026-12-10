@@ -4,7 +4,7 @@ import { DEENX_COOKIE } from "../env.provider";
 const COOKIE_OPTIONS ={
     httpOnly : true,
     sameSite : "lax" as const,
-    secure : true,
+    secure : process.env.NODE_ENV === "production",
     path : "/",
     maxAge : time_oneweek
 }
@@ -15,7 +15,7 @@ export const clearSessionCookie = (reply : FastifyReply) =>{
 reply.clearCookie(DEENX_COOKIE, {
     path : "/",
     httpOnly : true,
-    secure : true,
+    secure : process.env.NODE_ENV === "production",
     sameSite : "lax"
 });
 }

@@ -2,7 +2,7 @@ import Fastify, { type FastifyInstance} from "fastify";
 import  cors from "@fastify/cors"; 
 import { CLIENT_URL, PORT } from "./env.provider";
 import cookie from "@fastify/cookie";
-import { postdraftSignupsController } from "./controllers/draftSignups/post.draftsignup";
+import { authRoutes } from "./auth/routes/auth.routes";
 const app : FastifyInstance = Fastify({
     logger : true,
 });
@@ -15,8 +15,9 @@ await app.register(cors, {
     origin : CLIENT_URL,
     credentials : true,
 })
-app.post("/api/auth/signup", ()=>{});
-app.post("/api/auth/draft", postdraftSignupsController);
+await app.register(authRoutes, {
+    prefix : "/api/auth",  // for auth routes and signups
+});
 await app.listen({
     port : PORT,
     host : "0.0.0.0"
