@@ -1,4 +1,4 @@
-import { Link } from '@tanstack/solid-router'
+import { Link, useNavigate } from '@tanstack/solid-router'
 import { createSignal, Show } from 'solid-js'
 import { Eye, EyeClosed } from 'lucide-solid'
 import { createForm } from "solid-hook-form";
@@ -6,7 +6,7 @@ import { signupSchema, type SignupValues } from '../../../utils/zod.signup.schem
 import { zodResolver } from "@hookform/resolvers/zod";
 import PasskeyUI from './passkey.ui';
 import { startRegistration } from '@simplewebauthn/browser';
-import { createPasskeyRegistrationOptions } from '../../server/passkey-registration.fn';
+import { createPasskeyRegistrationOptions } from '../../server/auth/passkey-registration.fn'; 
 import { getDeviceFingerprint } from '../../../utils/device.finger.print';
 export default function SignupPage() {
   const [showPassword, setShowPassword] = createSignal(false);
@@ -14,6 +14,7 @@ export default function SignupPage() {
   const [error, setError] = createSignal('');
   const [step, setStep] = createSignal<'details' | 'passkey'>('details');
   const [signupData, setSignupData] = createSignal<SignupValues | null>(null);
+  const navigate = useNavigate();
   const [passkeyRegistration, setPasskeyRegistration] = createSignal<{
     attemptId: string;
     credential: Awaited<ReturnType<typeof startRegistration>>;
@@ -73,12 +74,10 @@ export default function SignupPage() {
   const handleFinalSignup = async () => {
   const data = signupData();
   const registration = passkeyRegistration();
-
   if (!data || !registration) {
     setError("Complete passkey registration first.");
     return;
   }
-
   try {
     setLoading(true);
     setError("");
@@ -110,8 +109,8 @@ export default function SignupPage() {
     if (!response.ok || !result.success) {
       throw new Error(result.message || "Signup failed");
     }
-
     console.log("Signup successful:", result);
+    navigate({to : "/"});
   } catch (error) {
     setError(error instanceof Error ? error.message : "Signup failed");
   } finally {

@@ -1,6 +1,6 @@
 import { verifyRegistrationResponse , type RegistrationResponseJSON } from "@simplewebauthn/server";
 import { passkeyConfig } from "../src/auth/passkey/passkey.config";
-import { passkeyAttemptModel } from "../src/models/passkey.attempt.model";
+import { passkeyAttemptModel } from "../src/models/passkey.signup.attempt.model";
 type VerfiyPasskeyParams = {
     attemptId : string,
     credential : RegistrationResponseJSON,

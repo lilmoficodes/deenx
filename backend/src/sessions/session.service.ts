@@ -1,8 +1,8 @@
 import { randomBytes, createHash } from "node:crypto";
 import { sessionModel } from "../models/session.model";
 import type { CreateSessionParams } from "./session.types";
-import { time_oneweek_ms } from "../../utils/time";
-const SESSION_TTL = time_oneweek_ms;
+import { time_one_month_ms } from "../../utils/time";
+const SESSION_TTL = time_one_month_ms;
 export const createSession = async ({ userId, device }: CreateSessionParams) => {
     const token = randomBytes(32).toString("hex");
     const tokenHash = createHash("sha512").update(token).digest("hex");

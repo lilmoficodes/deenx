@@ -1,45 +1,60 @@
-import { Link } from '@tanstack/solid-router'
+import { Link, useNavigate } from '@tanstack/solid-router'
 import { createSignal, Show } from 'solid-js'
 import { Eye, EyeClosed } from 'lucide-solid'
-
+import { createForm } from "solid-hook-form";
+import type { LoginType } from '../../../types/login.type';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { loginSchema } from '../../../utils/zod.login.schema';
+import { loginWithCredentials } from '../../server/auth/login.serverFn';
+import { loginWithPasskey } from '../../server/auth/login.passkey.serverFn';
+import { startAuthentication } from '@simplewebauthn/browser';
 export default function LoginBeforeAuth() {
-  const [email, setEmail] = createSignal('')
-  const [password, setPassword] = createSignal('')
+  const navigate = useNavigate();
+  const { handleSubmit, register, errors } = createForm<LoginType>({
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+    resolver: zodResolver(loginSchema),
+  });
   const [showPassword, setShowPassword] = createSignal(false)
   const [loading, setLoading] = createSignal(false)
   const [error, setError] = createSignal('')
-
-  const login = async (event: SubmitEvent) => {
-    event.preventDefault()
-    setError('')
-
-    if (!email().trim() || !password()) {
-      setError('Enter your email and password.')
-      return
-    }
-
+  const SubmitLogin = async (LoginValues: LoginType) => {
+    console.log("Submit Login");
+    
+    if (!LoginValues.email || !LoginValues.password) return;
     setLoading(true)
-
     try {
-      // 1. Verify email and password with your server.
-      // 2. Request WebAuthn authentication options.
-      // 3. Call navigator.credentials.get().
-      // 4. Send the assertion to your server.
-      // 5. Verify the passkey and establish the session.
-
-      console.log({
-        email: email().trim(),
-        password: password(),
-      })
+    console.log("1. Sending login credentials");
+    const login = await loginWithCredentials({
+      data : LoginValues,
+    });
+    const credential = await startAuthentication({
+      optionsJSON : login.options,
+    });
+    await loginWithPasskey({
+      data : {
+        attemptId : login.attemptId,
+        credential,
+      }
+    });
+    await navigate({to : "/"});
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Login failed.')
+      if(err instanceof Error && err.name === "NotAllowedError")
+      {
+        setError("Passkey authentication was cancalled or timed out");
+      }
+      else {
+        setError(err instanceof Error ? err.message : 'Login failed.')
+      }
     } finally {
       setLoading(false)
     }
   }
 
   return (
-    <main class="min-h-screen flex items-center justify-center bg-[#fafafa] px-5 py-12 text-black dark:bg-[#080808] dark:text-white">
+    <main class="min-h-screen flex items-center justify-center bg-[#fafafa] px-5 py-12 text-black dark:bg-black dark:text-white">
       <div class="w-full max-w-105">
         {/* Brand */}
         <div class="mb-12 text-center">
@@ -65,7 +80,14 @@ export default function LoginBeforeAuth() {
           </div>
 
           {/* Login Form */}
-          <form class="space-y-7" onSubmit={login}>
+         <form
+  class="space-y-7"
+  onSubmit={(event) => {
+    event.preventDefault();
+    console.log("FORM SUBMIT EVENT FIRED");
+    handleSubmit(SubmitLogin)(event);
+  }}
+>
             {/* Email */}
             <div class="space-y-2.5">
               <label
@@ -77,15 +99,15 @@ export default function LoginBeforeAuth() {
 
               <input
                 type="email"
-                name="email"
                 id="email"
                 autocomplete="email"
-                required
-                value={email()}
-                onInput={(event) => setEmail(event.currentTarget.value)}
+                {...register("email", { required: true })}
                 placeholder="deenx@example.com"
                 class="w-full border-b-2 dark:border-white/20 not-dark:border-black bg-transparent py-3 text-xl font-medium outline-none not-dark:placeholder:text-neutral-700 dark:placeholder:text-neutral-400 focus:border-white"
               />
+              {
+                errors.email && <p class='text-red-600 text-sm'>{errors.email.message}</p>
+              }
             </div>
 
             {/* Password */}
@@ -100,12 +122,9 @@ export default function LoginBeforeAuth() {
               <div class="flex items-center">
                 <input
                   id="password"
-                  name="password"
                   type={showPassword() ? 'text' : 'password'}
                   autocomplete="current-password"
-                  required
-                  value={password()}
-                  onInput={(event) => setPassword(event.currentTarget.value)}
+                  {...register("password")}
                   placeholder="Enter your password"
                   class="w-full border-b-2 dark:border-white/20 not-dark:border-black bg-transparent py-3 text-xl font-medium outline-none not-dark:placeholder:text-neutral-700 dark:placeholder:text-neutral-400 focus:border-white"
                 />
@@ -121,22 +140,24 @@ export default function LoginBeforeAuth() {
                   {showPassword() ? <Eye /> : <EyeClosed />}
                 </button>
               </div>
+              {
+                errors.password && <p class='text-red-600 text-sm'>{errors.password.message}</p>
+              }
             </div>
-
             {/* Forgot Password */}
             <div class='w-full flex justify-end'>
-            <Link
-              to="/reset"
-              class="text-sm text-neutral-500 underline underline-offset-4"
-            >
-              Forgot password?
-            </Link>
+              <Link
+                to="/reset"
+                class="text-sm text-neutral-500 underline underline-offset-4"
+              >
+                Forgot password?
+              </Link>
             </div>
 
             {/* Submit */}
             <button
               type="submit"
-              disabled={loading() || !email().trim() || !password()}
+              disabled={loading()}
               class="flex w-full items-center justify-center not-disabled:cursor-pointer disabled:cursor-not-allowed bg-black px-5 py-4 font-semibold text-white transition hover:bg-neutral-800 disabled:opacity-50 dark:bg-white dark:text-black"
             >
               {loading() ? 'Authenticating...' : 'Continue with passkey →'}

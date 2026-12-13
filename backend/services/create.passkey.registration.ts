@@ -1,7 +1,7 @@
 import { generateRegistrationOptions, type PublicKeyCredentialCreationOptionsJSON } from "@simplewebauthn/server";
 import { passkeyConfig } from "../src/auth/passkey/passkey.config";
 import { v4 as uuid } from "uuid";
-import { passkeyAttemptModel } from "../src/models/passkey.attempt.model";
+import { passkeyAttemptModel } from "../src/models/passkey.signup.attempt.model";
 import type { passkeyOptionsBody } from "../types/passkey.body.type";
 export const createPasskeyRegistrationOptions = async ({username, fullName }: passkeyOptionsBody) => {
     const options : PublicKeyCredentialCreationOptionsJSON =  await generateRegistrationOptions({

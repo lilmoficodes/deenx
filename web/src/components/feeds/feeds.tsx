@@ -1,6 +1,5 @@
 import Navbar from './navbar'
 import FeedsCard from './feeds.card'
-
 const Feeds = () => {
   return (
     <>

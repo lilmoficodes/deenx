@@ -1,5 +1,5 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
-import { signupService } from "./auth.service";
+import { signupService } from "./signup.auth.service";
 import { setSessionCookie } from "../sessions/session.cookie";
 import type { SignupBody } from "../../types/signup.body.type";
 import { verifyPasskeyRegistration } from "../../services/verify.passkey.registration";
