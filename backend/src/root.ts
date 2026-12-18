@@ -3,6 +3,7 @@ import  cors from "@fastify/cors";
 import { CLIENT_URL, PORT } from "./env.provider";
 import cookie from "@fastify/cookie";
 import { authRoutes } from "./auth/routes/auth.routes";
+import { surahRoutes } from "./auth/routes/surahs.routes";
 const app : FastifyInstance = Fastify({
     logger : true,
 });
@@ -17,6 +18,9 @@ await app.register(cors, {
 })
 await app.register(authRoutes, {
     prefix : "/api/auth",  // for auth routes and signups
+});
+await app.register(surahRoutes, {
+    prefix : "/api"
 });
 await app.listen({
     port : PORT,

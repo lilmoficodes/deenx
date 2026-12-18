@@ -9,41 +9,37 @@ export const signupController = async (
   reply: FastifyReply
 ) => {
   try {
-    const { fullName, username, email, password, attemptId, credential } = request.body;
+    const { fullName, username, email, password, attemptId, credential, device } = request.body;
 
     // Basic validation
-    if (!fullName || !username || !email || !password || !attemptId || !credential) {
+    if (!fullName || !username || !email || !password || !attemptId || !credential || !device) {
       return reply.status(400).send({
         success: false,
         message: "All fields are required",
       });
     }
 
-    const fingerprint = request.headers["x-device-fingerprint"];
-
-    if (typeof fingerprint !== "string" || !fingerprint.trim()) {
-      return reply.status(400).send({
-        success: false,
-        message: "Device fingerprint is required",
-      });
-    }
     // verify the passkey
-    const passkey : UserPasskey = await verifyPasskeyRegistration({
+    const passkey: UserPasskey = await verifyPasskeyRegistration({
       attemptId,
       credential
     });
-    const result = await signupService({
-      fullName: fullName.trim(),
-      username: username.trim().toLowerCase(),
-      email: email.trim().toLowerCase(),
-      password,
-      passkey,
-      device: {
-        userAgent: request.headers["user-agent"] ?? "unknown",
-        ip: request.ip,
-        fingerprint,
-      },
-    });
+const result = await signupService({
+  fullName: fullName.trim(),
+  username: username.trim().toLowerCase(),
+  email: email.trim().toLowerCase(),
+  password,
+  passkey,
+  device: {
+    userAgent: request.headers["user-agent"] ?? "unknown",
+    ip: request.ip,
+    fingerprint: device.fingerprint,
+    confidence: device.confidence,
+    metadata: {
+      ...device.device,
+    },
+  },
+});
 
     setSessionCookie(reply, result.session.token);
 

@@ -170,7 +170,7 @@ export default function LoginBeforeAuth() {
 
           {/* Error */}
           <Show when={error()}>
-            <p role="alert" class="text-sm text-red-500">
+            <p role="alert" class="text-sm text-red-500 text-center">
               {error()}
             </p>
           </Show>

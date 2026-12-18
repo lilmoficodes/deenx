@@ -12,9 +12,12 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as DeenRouteRouteImport } from './routes/deen/route'
 import { Route as LoginRouteRouteImport } from './routes/login/route'
+import { Route as RecitersRouteRouteImport } from './routes/reciters/route'
 import { Route as ResetRouteRouteImport } from './routes/reset/route'
 import { Route as SignupRouteRouteImport } from './routes/signup/route'
 import { Route as DeenIndexRouteImport } from './routes/deen/index'
+import { Route as DeenPrayerTimesRouteImport } from './routes/deen/prayer-times'
+import { Route as DeenQiblaRouteImport } from './routes/deen/qibla'
 import { Route as DeenQuranRouteImport } from './routes/deen/quran'
 import { Route as DeenQuranSurahsRouteImport } from './routes/deen/quran/surahs'
 import { Route as DeenQuranSurahsSurahNameRouteImport } from './routes/deen/quran/surahs/$surahName'
@@ -34,6 +37,11 @@ const LoginRouteRoute = LoginRouteRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RecitersRouteRoute = RecitersRouteRouteImport.update({
+  id: '/reciters',
+  path: '/reciters',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetRouteRoute = ResetRouteRouteImport.update({
   id: '/reset',
   path: '/reset',
@@ -47,6 +55,16 @@ const SignupRouteRoute = SignupRouteRouteImport.update({
 const DeenIndexRoute = DeenIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => DeenRouteRoute,
+} as any)
+const DeenPrayerTimesRoute = DeenPrayerTimesRouteImport.update({
+  id: '/prayer-times',
+  path: '/prayer-times',
+  getParentRoute: () => DeenRouteRoute,
+} as any)
+const DeenQiblaRoute = DeenQiblaRouteImport.update({
+  id: '/qibla',
+  path: '/qibla',
   getParentRoute: () => DeenRouteRoute,
 } as any)
 const DeenQuranRoute = DeenQuranRouteImport.update({
@@ -70,8 +88,11 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/deen': typeof DeenRouteRouteWithChildren
   '/login': typeof LoginRouteRoute
+  '/reciters': typeof RecitersRouteRoute
   '/reset': typeof ResetRouteRoute
   '/signup': typeof SignupRouteRoute
+  '/deen/prayer-times': typeof DeenPrayerTimesRoute
+  '/deen/qibla': typeof DeenQiblaRoute
   '/deen/quran': typeof DeenQuranRouteWithChildren
   '/deen/': typeof DeenIndexRoute
   '/deen/quran/surahs': typeof DeenQuranSurahsRouteWithChildren
@@ -80,8 +101,11 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRouteRoute
+  '/reciters': typeof RecitersRouteRoute
   '/reset': typeof ResetRouteRoute
   '/signup': typeof SignupRouteRoute
+  '/deen/prayer-times': typeof DeenPrayerTimesRoute
+  '/deen/qibla': typeof DeenQiblaRoute
   '/deen/quran': typeof DeenQuranRouteWithChildren
   '/deen': typeof DeenIndexRoute
   '/deen/quran/surahs': typeof DeenQuranSurahsRouteWithChildren
@@ -92,8 +116,11 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/deen': typeof DeenRouteRouteWithChildren
   '/login': typeof LoginRouteRoute
+  '/reciters': typeof RecitersRouteRoute
   '/reset': typeof ResetRouteRoute
   '/signup': typeof SignupRouteRoute
+  '/deen/prayer-times': typeof DeenPrayerTimesRoute
+  '/deen/qibla': typeof DeenQiblaRoute
   '/deen/quran': typeof DeenQuranRouteWithChildren
   '/deen/': typeof DeenIndexRoute
   '/deen/quran/surahs': typeof DeenQuranSurahsRouteWithChildren
@@ -105,8 +132,11 @@ export interface FileRouteTypes {
     | '/'
     | '/deen'
     | '/login'
+    | '/reciters'
     | '/reset'
     | '/signup'
+    | '/deen/prayer-times'
+    | '/deen/qibla'
     | '/deen/quran'
     | '/deen/'
     | '/deen/quran/surahs'
@@ -115,8 +145,11 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/login'
+    | '/reciters'
     | '/reset'
     | '/signup'
+    | '/deen/prayer-times'
+    | '/deen/qibla'
     | '/deen/quran'
     | '/deen'
     | '/deen/quran/surahs'
@@ -126,8 +159,11 @@ export interface FileRouteTypes {
     | '/'
     | '/deen'
     | '/login'
+    | '/reciters'
     | '/reset'
     | '/signup'
+    | '/deen/prayer-times'
+    | '/deen/qibla'
     | '/deen/quran'
     | '/deen/'
     | '/deen/quran/surahs'
@@ -138,6 +174,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DeenRouteRoute: typeof DeenRouteRouteWithChildren
   LoginRouteRoute: typeof LoginRouteRoute
+  RecitersRouteRoute: typeof RecitersRouteRoute
   ResetRouteRoute: typeof ResetRouteRoute
   SignupRouteRoute: typeof SignupRouteRoute
 }
@@ -165,6 +202,13 @@ declare module '@tanstack/solid-router' {
       preLoaderRoute: typeof LoginRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reciters': {
+      id: '/reciters'
+      path: '/reciters'
+      fullPath: '/reciters'
+      preLoaderRoute: typeof RecitersRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset': {
       id: '/reset'
       path: '/reset'
@@ -184,6 +228,20 @@ declare module '@tanstack/solid-router' {
       path: '/'
       fullPath: '/deen/'
       preLoaderRoute: typeof DeenIndexRouteImport
+      parentRoute: typeof DeenRouteRoute
+    }
+    '/deen/prayer-times': {
+      id: '/deen/prayer-times'
+      path: '/prayer-times'
+      fullPath: '/deen/prayer-times'
+      preLoaderRoute: typeof DeenPrayerTimesRouteImport
+      parentRoute: typeof DeenRouteRoute
+    }
+    '/deen/qibla': {
+      id: '/deen/qibla'
+      path: '/qibla'
+      fullPath: '/deen/qibla'
+      preLoaderRoute: typeof DeenQiblaRouteImport
       parentRoute: typeof DeenRouteRoute
     }
     '/deen/quran': {
@@ -235,11 +293,15 @@ const DeenQuranRouteWithChildren = DeenQuranRoute._addFileChildren(
 )
 
 interface DeenRouteRouteChildren {
+  DeenPrayerTimesRoute: typeof DeenPrayerTimesRoute
+  DeenQiblaRoute: typeof DeenQiblaRoute
   DeenQuranRoute: typeof DeenQuranRouteWithChildren
   DeenIndexRoute: typeof DeenIndexRoute
 }
 
 const DeenRouteRouteChildren: DeenRouteRouteChildren = {
+  DeenPrayerTimesRoute: DeenPrayerTimesRoute,
+  DeenQiblaRoute: DeenQiblaRoute,
   DeenQuranRoute: DeenQuranRouteWithChildren,
   DeenIndexRoute: DeenIndexRoute,
 }
@@ -252,6 +314,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DeenRouteRoute: DeenRouteRouteWithChildren,
   LoginRouteRoute: LoginRouteRoute,
+  RecitersRouteRoute: RecitersRouteRoute,
   ResetRouteRoute: ResetRouteRoute,
   SignupRouteRoute: SignupRouteRoute,
 }

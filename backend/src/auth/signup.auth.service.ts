@@ -4,6 +4,7 @@ import { createSession } from "../sessions/session.service";
 import { v4 as uuid } from "uuid";
 import { ARGON2SECRET } from "../env.provider";
 import type { UserPasskey } from "../../types/User";
+import type { DeviceMetadata } from "../../types/device.profile.type";
 type SignupParams = {
   fullName: string;
   username: string;
@@ -14,6 +15,8 @@ type SignupParams = {
     userAgent: string;
     ip: string;
     fingerprint: string;
+    confidence  : number,
+    metadata : DeviceMetadata,
   };
 };
 

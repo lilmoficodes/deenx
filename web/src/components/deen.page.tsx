@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/solid-router";
-import { __deenPageOptions } from "../../utils/deenx.page.options";
-import { ArrowUpRight, Search } from "lucide-solid";
+import { ArrowUpRight, Book, Clock, Compass, Headphones, Search } from "lucide-solid";
 import { createMemo, createSignal } from "solid-js";
+import { __deenPageOptions } from "../../utils/deenx.page.options";
 
 const DeenPage = () => {
     const [search, setSearch] = createSignal<string>("");
@@ -19,7 +19,7 @@ const DeenPage = () => {
             <div class="flex justify-center mt-4 px-3 md:px-0">
                 <header class="max-w-3xl space-y-6">
                     <h1 class="text-4xl font-bold tracking-tight md:text-6xl flex justify-between">
-                        Welcome to the Library.<span><img src="/library.svg" alt="" class="dark:invert h-15 w-15"/></span>
+                        Welcome to the Library.<span><img src="/library.svg" alt="" class="dark:invert h-15 w-15" /></span>
                     </h1>
                     <p class="text-lg leading-relaxed opacity-70 md:text-xl font-neue">
                         Dive into an ocean of Islamic knowledge, from the Quran and
@@ -31,6 +31,45 @@ const DeenPage = () => {
                         Explore. Question. Understand. Grow.
                     </p>
                 </header>
+            </div>
+            <div class="flex justify-center mt-5">
+                <div class="mt-2 p-2">
+                    <h2 class="text-sm text-center">Commonly Used</h2>
+
+                    <div class="mt-1 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2">
+                        <Link
+                            to="/deen/quran"
+                            class="flex items-center justify-center gap-x-2 rounded-md p-2 text-sm not-dark:bg-neutral-200 not-dark:hover:bg-neutral-300 dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors"
+                        >
+                            <Book class="size-5" />
+                            <span>Read Quran</span>
+                        </Link>
+
+                        <Link
+                            to="/deen/qibla"
+                            class="flex items-center justify-center gap-x-2 rounded-md p-2 text-sm not-dark:bg-neutral-200 not-dark:hover:bg-neutral-300 dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors"
+                        >
+                            <Compass class="size-5" />
+                            <span>Qibla Finder</span>
+                        </Link>
+
+                        <Link
+                            to="/reciters"
+                            class="flex items-center justify-center gap-x-2 rounded-md p-2 text-sm not-dark:bg-neutral-200 not-dark:hover:bg-neutral-300 dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors"
+                        >
+                            <Headphones class="size-5" />
+                            <span>Reciters</span>
+                        </Link>
+
+                        <Link
+                            to="/deen/prayer-times"
+                            class="flex items-center justify-center gap-x-2 rounded-md p-2 text-sm not-dark:bg-neutral-200 not-dark:hover:bg-neutral-300 dark:bg-neutral-800 hover:bg-neutral-100 dark:hover:bg-neutral-700 transition-colors"
+                        >
+                            <Clock class="size-5" />
+                            <span>Prayer Times</span>
+                        </Link>
+                    </div>
+                </div>
             </div>
             <div class="flex items-center mt-10 relative">
                 <input value={search()} onInput={(e) => setSearch(e.target.value as string)} onKeyDown={(e) => e.key === "Enter" && handleSearch()} placeholder="Exlpore the library, search what you need" type="text" name="search-library" id="search-library" class="border-b dark:border-white/20 w-full outline-none placeholder:dark:text-neutral-400 placeholder:not-dark:text-black" />

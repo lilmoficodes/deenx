@@ -58,8 +58,6 @@ export default function SignupPage() {
       const credential = await startRegistration({
         optionsJSON: result.options,
       });
-      console.log("Passkey created:", credential);
-      console.log("Attempt ID:", result.attemptId);
       setPasskeyRegistration({
         attemptId: result.attemptId,
         credential,
@@ -83,7 +81,6 @@ export default function SignupPage() {
     setError("");
 
     const deviceInfo = await getDeviceFingerprint();
-
     const response = await fetch(
       `${import.meta.env.VITE_BACKEND_URL}/api/auth/signup`,
       {
@@ -109,7 +106,6 @@ export default function SignupPage() {
     if (!response.ok || !result.success) {
       throw new Error(result.message || "Signup failed");
     }
-    console.log("Signup successful:", result);
     navigate({to : "/"});
   } catch (error) {
     setError(error instanceof Error ? error.message : "Signup failed");

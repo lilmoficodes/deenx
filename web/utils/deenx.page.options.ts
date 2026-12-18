@@ -2,18 +2,11 @@
 export const __deenPageOptions = [
   // QURAN
   {
-    name: "Read Qur'an",
+    name: "Read Quran",
     description: "Explore all 114 Surahs and 6,236 Ayahs.",
     key: "quran",
     icon: null,
     to: "/deen/quran",
-  },
-  {
-    name: "Surahs",
-    description: "Browse all chapters of the Holy Quran.",
-    key: "surahs",
-    icon: null,
-    to: "/deen/quran/surahs",
   },
   {
     name: "Tafsir",
